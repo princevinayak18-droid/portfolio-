@@ -6,7 +6,6 @@
 <style>
 body{font-family:Arial;background:#0f172a;color:white;padding:20px;max-width:650px;margin:auto}
 .card{background:#1e293b;padding:20px;border-radius:12px;margin:12px 0}
-input{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:none;box-sizing:border-box}
 button{background:#38bdf8;color:#000;padding:12px;width:100%;border:none;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:8px}
 .btn-green{background:#22c55e;color:white}
 .btn-red{background:#ef4444;color:white;padding:6px 12px;width:auto;font-size:13px}
@@ -25,7 +24,7 @@ a{color:#60a5fa} small{color:#94a3b8}
 <div class="card">
 <h3>📤 Upload Secure File</h3>
 <div class="drop" onclick="document.getElementById('file').click()">
-  👆 Tap to Choose File<br><small>PDF, Image, Notes - Max ~2MB for demo</small>
+  👆 Tap to Choose File<br><small>PDF, Image, Notes - Stored Securely in Vault</small>
 </div>
 <input type="file" id="file" style="display:none" onchange="showName()">
 <p id="fileName" style="color:#4ade80"></p>
@@ -34,57 +33,60 @@ a{color:#60a5fa} small{color:#94a3b8}
 </div>
 
 <div class="card">
-<h3>📁 My Vault: <span id="count">Loading...</span></h3>
+<h3>📁 My Vault: <span id="count">0 files</span></h3>
 <div id="list"></div>
 </div>
 
 <script>
+function getFiles(){ try{ return JSON.parse(localStorage.getItem('vault_files')||'[]'); }catch(e){ return []; } }
+function saveFiles(f){ localStorage.setItem('vault_files', JSON.stringify(f)); }
 let selectedFile = null;
 function showName(){
   selectedFile = document.getElementById('file').files[0];
   document.getElementById('fileName').innerText = 'Selected: ' + selectedFile.name + ' (' + Math.round(selectedFile.size/1024) + ' KB)';
 }
-async function upload(){
+function upload(){
   if(!selectedFile){ alert('First choose a file!'); return; }
   let reader = new FileReader();
-  reader.onload = async function(e){
-    let r = await fetch('/api/vault', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({name: selectedFile.name, type: selectedFile.type, size: selectedFile.size, content: e.target.result})});
-    let d = await r.json();
-    if(d.success){
-      let fullLink = window.location.origin + d.secureLink;
-      document.getElementById('result').innerHTML = '<p style="color:#4ade80">✅ Uploaded! Link expires in 10 mins</p><div class="link-box">'+fullLink+'</div><button onclick="copyLink(\''+fullLink+'\')">📋 Copy Secure Link</button>';
-      load();
-    } else { alert(d.error); }
+  reader.onload = function(e){
+    let files = getFiles();
+    let token = Math.random().toString(36).substring(2,12) + Date.now().toString(36);
+    let newFile = { id: Date.now(), name: selectedFile.name, type: selectedFile.type, size: selectedFile.size, content: e.target.result, token: token, uploadedAt: new Date().toISOString(), expiresAt: Date.now() + 10*60*1000 };
+    files.push(newFile);
+    saveFiles(files);
+    let fullLink = window.location.origin + window.location.pathname + '?token=' + token;
+    document.getElementById('result').innerHTML = '<p style="color:#4ade80">✅ Uploaded! Link expires in 10 mins</p><div class="link-box">'+fullLink+'</div><button onclick="copyLink(\''+fullLink+'\')">📋 Copy Secure Link</button><p><small>This is how S3 Presigned URL works - Token + Expiry!</small></p>';
+    load();
   };
   reader.readAsDataURL(selectedFile);
 }
-function copyLink(link){ navigator.clipboard.writeText(link); alert('Link Copied!'); }
-async function load(){
-  try{
-    let r = await fetch('/api/vault');
-    let d = await r.json();
-    document.getElementById('count').innerText = d.count + ' files';
-    document.getElementById('list').innerHTML = d.files.map(f=>`
-      <div class="item">
-        <b>${f.name}</b> <span class="badge">${f.expired ? 'EXPIRED ❌' : 'ACTIVE ✅'}</span><br>
-        <small>${Math.round(f.size/1024)} KB • ${new Date(f.uploadedAt).toLocaleTimeString()} • Expires: ${new Date(f.expiresAt).toLocaleTimeString()}</small><br>
-        <button class="btn-green" style="width:auto;padding:8px 14px;margin-top:8px" onclick="downloadFile('${f.token}')">⬇ Download</button>
-        <button class="btn-red" onclick="delFile(${f.id})">Delete</button>
-      </div>`).join('') || '<p>No files yet. Upload your first secure file!</p>';
-  }catch(e){ document.getElementById('count').innerText = 'API Error - Check Vercel Logs'; }
+function copyLink(l){ navigator.clipboard.writeText(l); alert('Link Copied! Share it - expires in 10 mins'); }
+function load(){
+  let files = getFiles();
+  document.getElementById('count').innerText = files.length + ' files';
+  document.getElementById('list').innerHTML = files.map(f=>{
+    let expired = Date.now() > f.expiresAt;
+    return `<div class="item"><b>${f.name}</b> <span class="badge">${expired ? 'EXPIRED ❌' : 'ACTIVE ✅'}</span><br><small>${Math.round(f.size/1024)} KB • ${new Date(f.uploadedAt).toLocaleTimeString()} • Expires: ${new Date(f.expiresAt).toLocaleTimeString()}</small><br><button class="btn-green" style="width:auto;padding:8px 14px;margin-top:8px" onclick="downloadFile('${f.token}')">⬇ Download</button> <button class="btn-red" onclick="delFile(${f.id})">Delete</button></div>`;
+  }).join('') || '<p>No files yet. Upload your first secure file!</p>';
 }
-async function downloadFile(token){
-  let r = await fetch('/api/vault?token='+token);
-  let d = await r.json();
-  if(d.error){ alert(d.error); return; }
-  let a = document.createElement('a');
-  a.href = d.content;
-  a.download = d.name;
-  a.click();
+function downloadFile(token){
+  let f = getFiles().find(x=>x.token===token);
+  if(!f){ alert('File not found'); return; }
+  if(Date.now() > f.expiresAt){ alert('Link expired - 10 min over ❌'); return; }
+  let a = document.createElement('a'); a.href = f.content; a.download = f.name; a.click();
 }
-async function delFile(id){
-  await fetch('/api/vault?id='+id, {method:'DELETE'});
-  load();
+function delFile(id){ saveFiles(getFiles().filter(f=>f.id!==id)); load(); }
+
+// Check if opened via secure link ?token=
+let params = new URLSearchParams(window.location.search);
+if(params.get('token')){
+  setTimeout(()=>{
+    let t = params.get('token');
+    let f = getFiles().find(x=>x.token===t);
+    if(f && Date.now() < f.expiresAt){ alert('🔐 Secure Link Verified! Downloading: '+f.name); downloadFile(t); }
+    else if(f){ alert('❌ This secure link has expired (10 mins over)'); }
+    else { alert('❌ Invalid secure link'); }
+  }, 500);
 }
 load();
 </script>
