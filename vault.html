@@ -13,8 +13,7 @@ button{background:#38bdf8;color:#000;padding:12px;width:100%;border:none;border-
 .item{background:#334155;padding:14px;border-radius:10px;margin:10px 0}
 h1{color:#38bdf8} .badge{background:#f59e0b;color:#000;padding:3px 8px;border-radius:20px;font-size:12px;font-weight:bold}
 .link-box{background:#0f172a;padding:10px;border-radius:8px;word-break:break-all;font-size:13px;color:#4ade80;margin:10px 0}
-a{color:#60a5fa}
-small{color:#94a3b8}
+a{color:#60a5fa} small{color:#94a3b8}
 .drop{border:2px dashed #38bdf8;padding:25px;text-align:center;border-radius:12px;cursor:pointer}
 </style>
 </head>
@@ -53,7 +52,7 @@ async function upload(){
     let d = await r.json();
     if(d.success){
       let fullLink = window.location.origin + d.secureLink;
-      document.getElementById('result').innerHTML = `<p style="color:#4ade80">✅ Uploaded! Link expires in 10 mins</p><div class="link-box">${fullLink}</div><button onclick="copyLink('${fullLink}')">📋 Copy Secure Link</button><p><small>Share this link - Anyone with link can download for 10 mins only!</small></p>`;
+      document.getElementById('result').innerHTML = '<p style="color:#4ade80">✅ Uploaded! Link expires in 10 mins</p><div class="link-box">'+fullLink+'</div><button onclick="copyLink(\''+fullLink+'\')">📋 Copy Secure Link</button>';
       load();
     } else { alert(d.error); }
   };
@@ -61,20 +60,27 @@ async function upload(){
 }
 function copyLink(link){ navigator.clipboard.writeText(link); alert('Link Copied!'); }
 async function load(){
-  let r = await fetch('/api/vault');
-  let d = await r.json();
-  document.getElementById('count').innerText = d.count + ' files';
-  document.getElementById('list').innerHTML = d.files.map(f=>`
-    <div class="item">
-      <b>${f.name}</b> <span class="badge">${f.expired ? 'EXPIRED ❌' : 'ACTIVE ✅'}</span><br>
-      <small>${Math.round(f.size/1024)} KB • ${new Date(f.uploadedAt).toLocaleTimeString()} • Expires: ${new Date(f.expiresAt).toLocaleTimeString()}</small><br>
-      <button class="btn-green" style="width:auto;padding:8px 14px;margin-top:8px" onclick="downloadFile('${f.name}')">⬇ Download</button>
-      <button class="btn-red" onclick="delFile(${f.id})">Delete</button>
-    </div>`).join('') || '<p>No files yet. Upload your first secure file!</p>';
+  try{
+    let r = await fetch('/api/vault');
+    let d = await r.json();
+    document.getElementById('count').innerText = d.count + ' files';
+    document.getElementById('list').innerHTML = d.files.map(f=>`
+      <div class="item">
+        <b>${f.name}</b> <span class="badge">${f.expired ? 'EXPIRED ❌' : 'ACTIVE ✅'}</span><br>
+        <small>${Math.round(f.size/1024)} KB • ${new Date(f.uploadedAt).toLocaleTimeString()} • Expires: ${new Date(f.expiresAt).toLocaleTimeString()}</small><br>
+        <button class="btn-green" style="width:auto;padding:8px 14px;margin-top:8px" onclick="downloadFile('${f.token}')">⬇ Download</button>
+        <button class="btn-red" onclick="delFile(${f.id})">Delete</button>
+      </div>`).join('') || '<p>No files yet. Upload your first secure file!</p>';
+  }catch(e){ document.getElementById('count').innerText = 'API Error - Check Vercel Logs'; }
 }
-async function downloadFile(name){
-  // For demo: find file via list - in real app use token
-  alert('In real S3 version, this uses Presigned URL. For demo, copy the Secure Link from upload to download.');
+async function downloadFile(token){
+  let r = await fetch('/api/vault?token='+token);
+  let d = await r.json();
+  if(d.error){ alert(d.error); return; }
+  let a = document.createElement('a');
+  a.href = d.content;
+  a.download = d.name;
+  a.click();
 }
 async function delFile(id){
   await fetch('/api/vault?id='+id, {method:'DELETE'});
