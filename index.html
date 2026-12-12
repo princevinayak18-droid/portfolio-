@@ -3,28 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chetanay | BCA Student | Aspiring Cloud Student</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<title>Chetanay | BCA Student | Aspiring Cloud Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
+*{box-sizing:border-box}
 body{font-family:'Inter',sans-serif;background:#0f0f0f;color:#e5e5e5;margin:0;padding:0;}
 .container{max-width:900px;margin:0 auto;padding:20px}
-.header{border:1px solid #222;border-radius:16px;padding:30px;background:#171717;margin-top:20px}
+.header{border:1px solid #222;border-radius:16px;padding:30px;background:#171717;margin-top:20px;animation:fadeUp .7s ease both}
 .badge{display:inline-block;background:#222;border-radius:20px;padding:5px 12px;font-size:12px;margin-bottom:10px}
-h1{margin:10px 0 5px;font-size:28px}
+h1{margin:10px 0 5px;font-size:28px;line-height:1.3}
 .sub{color:#9ca3af;margin-bottom:20px}
 .about{margin:20px 0;line-height:1.6;color:#d1d5db}
-.contact a{color:#fff;background:#222;border:1px solid #333;padding:8px 14px;border-radius:8px;text-decoration:none;margin-right:8px}
-.projects{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:25px}
-.card{border:1px solid #222;border-radius:16px;padding:20px;background:#171717}
-.card h3{margin-top:0}
+.contact a{color:#fff;background:#222;border:1px solid #333;padding:8px 14px;border-radius:8px;text-decoration:none;margin-right:8px;display:inline-block;margin-top:6px;transition:.2s}
+.contact a:hover{transform:translateY(-2px);border-color:#555}
+
+/* SLIDESHOW */
+.showcase{margin-top:30px;animation:fadeUp .7s .15s ease both}
+.showcase h2{font-size:22px;margin:0 0 4px}
+.showcase p{color:#9ca3af;font-size:14px;margin:0 0 16px}
+.slideshow{position:relative;border:1px solid #222;border-radius:20px;background:#171717;overflow:hidden;min-height:340px}
+.slide{display:none;padding:26px;animation:fadeSlide .5s ease both}
+.slide.active{display:block}
+.slide h3{margin:12px 0 8px;font-size:21px;line-height:1.35}
+.slide p{font-size:14px;color:#9ca3af;line-height:1.6}
 .status{font-size:11px;padding:4px 8px;border-radius:6px;background:#052e16;color:#4ade80;border:1px solid #166534}
-.btn{display:block;text-align:center;margin-top:15px;padding:10px;background:#fff;color:#000;border-radius:8px;text-decoration:none;font-weight:600}
-.note{font-size:12px;color:#9ca3af;margin-top:10px;background:#111;padding:10px;border-radius:8px;border:1px dashed #333}
-@media(max-width:700px){.projects{grid-template-columns:1fr}}
+.btn{display:block;text-align:center;margin-top:16px;padding:12px;background:#fff;color:#000;border-radius:10px;text-decoration:none;font-weight:700;transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(255,255,255,.12)}
+.note{font-size:12px;color:#9ca3af;margin-top:12px;background:#111;padding:12px;border-radius:8px;border:1px dashed #333;line-height:1.5}
+.nav-btn{position:absolute;top:50%;transform:translateY(-50%);background:#222;border:1px solid #333;color:#fff;width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:18px;z-index:2}
+.nav-btn:hover{background:#333}
+.prev{left:12px}.next{right:12px}
+.dots{text-align:center;margin-top:14px}
+.dot{height:8px;width:8px;margin:0 4px;background:#333;border-radius:50%;display:inline-block;cursor:pointer;transition:.2s}
+.dot.active{background:#fff;width:22px;border-radius:10px}
+.counter{text-align:center;font-size:12px;color:#777;margin-top:8px}
+
+/* CONTACT */
+.contact-section{margin-top:30px;padding:22px;background:#0d1117;border-radius:14px;border:1px solid #30363d;animation:fadeUp .7s .25s ease both}
+.contact-section input,.contact-section textarea{width:100%;padding:12px;border-radius:8px;background:#161b22;border:1px solid #30363d;color:white;font-family:inherit;outline:none}
+.contact-section input:focus,.contact-section textarea:focus{border-color:#555}
+.send-btn{padding:12px;border-radius:8px;background:#238636;color:white;font-weight:bold;border:none;cursor:pointer}
+.footer{text-align:center;color:#555;margin:30px 0 10px;font-size:12px}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeSlide{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+@media(max-width:700px){h1{font-size:24px}.slide{padding:22px 18px}.nav-btn{width:36px;height:36px}}
 </style>
 </head>
 <body>
 <div class="container">
+
 <div class="header">
 <div class="badge">🟢 Available for Internships</div>
 <h1>Chetanay - BCA First Year Student | Aspiring Cloud Engineer</h1>
@@ -32,138 +60,171 @@ h1{margin:10px 0 5px;font-size:28px}
 <div class="about">About Me: I am a BCA student passionate about Cloud Computing. Currently learning how static hosting, Linux servers, and CI/CD work. This portfolio demonstrates AWS S3 and EC2 concepts using Netlify and Linux.</div>
 <div class="contact">
 <a href="mailto:Princevinayak22@gmail.com">📧 Email</a>
-  <!-- Project 6: Serverless Contact Form (Lambda Concept) -->
-<section id="contact" style="margin-top:40px; padding:20px; background:#0d1117; border-radius:12px; border:1px solid #30363d;">
-  <h2>📬 Contact Me (Live Lambda)</h2>
-  <p>Real Serverless Function - Same as AWS Lambda + API Gateway</p>
-  <form id="contactForm" style="display:flex; flex-direction:column; gap:12px; margin-top:15px;">
-    <input type="text" id="name" placeholder="Your Name" required style="padding:12px; border-radius:8px; background:#161b22; border:1px solid #30363d; color:white;">
-    <input type="email" id="email" placeholder="Your Email" required style="padding:12px; border-radius:8px; background:#161b22; border:1px solid #30363d; color:white;">
-    <textarea id="message" placeholder="Your Message" required rows="4" style="padding:12px; border-radius:8px; background:#161b22; border:1px solid #30363d; color:white;"></textarea>
-    <button type="submit" style="padding:12px; border-radius:8px; background:#238636; color:white; font-weight:bold; border:none; cursor:pointer;">Send Message 🚀</button>
-    <p id="formStatus" style="margin-top:10px;"></p>
-  </form>
-</section>
-
-<script>
-document.getElementById('contactForm').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const status = document.getElementById('formStatus');
-  status.textContent = 'Sending... ⏳';
-  
-  try {
-    const res = await fetch('/api/contact', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        name: document.getElementById('name').value,
-        email: document.getElementById('email').value,
-        message: document.getElementById('message').value
-      })
-    });
-    const data = await res.json();
-    if(data.success) {
-      status.textContent = '✅ ' + data.message;
-      status.style.color = '#3fb950';
-      e.target.reset();
-    } else {
-      status.textContent = '❌ ' + data.error;
-      status.style.color = '#f85149';
-    }
-  } catch(err) {
-    status.textContent = '❌ Failed to send. Try email directly.';
-    status.style.color = '#f85149';
-  }
-});
-</script>
 <a href="https://github.com/princevinayak18-droid/portfolio-" target="_blank">💻 GitHub</a>
 <a href="https://portfolio-seven-gilt-73.vercel.app" target="_blank">🌐 Portfolio</a>
 </div>
 </div>
 
-<div class="projects">
-<div class="card">
+<!-- PROJECT SLIDESHOW -->
+<div class="showcase">
+<h2>Featured Projects 🚀</h2>
+<p>Swipe through my work — 11 projects built on phone.</p>
+
+<div class="slideshow" id="slideshow">
+
+<button class="nav-btn prev" onclick="moveSlide(-1)">‹</button>
+<button class="nav-btn next" onclick="moveSlide(1)">›</button>
+
+<div class="slide active">
 <span class="status">✓ LIVE</span>
 <h3>Project 1: Static Hosting with Vercel CI/CD (S3 Concept)</h3>
-<p style="font-size:14px;color:#9ca3af">Learned how AWS S3 static hosting works. Implemented same concept using Vercel with GitHub Integration -> Auto Deploy on Commit.</p>
-<div class="note">What I did: GitHub -> Vercel Integration -> Auto Deploy. Same workflow as S3 + CloudFront.</div>
+<p>Learned how AWS S3 static hosting works. Implemented same concept using Vercel with GitHub Integration - Auto Deploy on Commit.</p>
+<div class="note">What I did: GitHub → Vercel Integration → Auto Deploy. Same workflow as S3 + CloudFront.</div>
 <a class="btn" href="https://portfolio-seven-gilt-73.vercel.app" target="_blank">View Live Project ✓</a>
 </div>
 
-<div class="card">
+<div class="slide">
 <span class="status">✓ DEMO RECORDED</span>
 <h3>Project 2: Linux Server Hosting Demo (EC2 Concept)</h3>
-<p style="font-size:14px;color:#9ca3af">Learned how AWS EC2 (Linux instance) hosts websites. Simulated using GitHub Codespace (Ubuntu VM) with Python HTTP server.</p>
-<div class="note"><b>Command Used:</b> python3 -m http.server 8000<br><b>Proof:</b> Server ran on Linux terminal. Public URL is temporary (expires when EC2/Codespace stops) - so demo is recorded in GitHub README.</div>
+<p>Learned how AWS EC2 (Linux instance) hosts websites. Simulated using GitHub Codespace (Ubuntu VM) with Python HTTP server.</p>
+<div class="note"><b>Command Used:</b> python3 -m http.server 8000<br><b>Proof:</b> Server ran on Linux terminal. Public URL is temporary - demo is recorded in GitHub README.</div>
 <a class="btn" href="https://github.com/princevinayak18-droid/portfolio-" target="_blank">View Code & Screenshots</a>
 </div>
+
+<div class="slide">
+<span class="status">✓ LIVE</span>
+<h3>Project 3: Docker + Nginx Containerization (ECS/Fargate Concept)</h3>
+<p>Learned how Docker containerizes web apps for production. Implemented with Dockerfile + Nginx Alpine - same concept as AWS ECS/Fargate.</p>
+<div class="note"><b>What I did:</b> Dockerfile → docker build → docker run -p 8000:80<br><b>Tech:</b> Docker, Nginx, Linux Containers.</div>
+<a class="btn" href="https://github.com/princevinayak18-droid/portfolio-" target="_blank">View Docker Proof in GitHub README ✓</a>
 </div>
-<div class="card">
-  <span style="background:#0a0; color:white; padding:2px 8px; border-radius:4px; font-size:12px;">✓ LIVE</span>
-  <h3>Project 3: Docker + Nginx Containerization (ECS/Fargate Concept)</h3>
-  <p>Learned how Docker containerizes web apps for production. Implemented with Dockerfile + Nginx Alpine - same concept as AWS ECS/Fargate.</p>
-  <p style="background:#222; padding:10px; border-radius:6px; font-size:12px;">
-    <b>What I did:</b> Dockerfile -> docker build -> docker run -p 8000:80.<br>
-    <b>Tech:</b> Docker, Nginx, Linux Containers.
-  </p>
-  <a class="btn" href="https://github.com/princevinayak18-droid/portfolio-" target="_blank">View Docker Proof in GitHub README ✓</a>
+
+<div class="slide">
+<span class="status">✓ LIVE</span>
+<h3>Project 4: Linux Health Check - SRE (CloudWatch Concept)</h3>
+<p>Learned how AWS CloudWatch monitors EC2. Built Bash script checking uptime, disk, memory, CPU - built on phone.</p>
+<div class="note"><b>What I did:</b> health-check.sh → chmod +x → ./health-check.sh<br><b>Tech:</b> Linux, Bash, SRE</div>
+<a class="btn" href="https://github.com/princevinayak18-droid/portfolio-/tree/main/projects/02-linux-health" target="_blank">View Health Check Script ✓</a>
 </div>
-<div class="card">
-  <span class="status">✓ LIVE</span>
-  <h3>Project 4: Linux Health Check - SRE (CloudWatch Concept)</h3>
-  <p style="font-size:14px;color:#9ca3af">Learned how AWS CloudWatch monitors EC2. Built Bash script checking uptime, disk, memory, CPU - built on phone.</p>
-  <p style="background:#222;padding:8px;border-radius:6px;font-size:12px;"><b>What I did:</b> health-check.sh → chmod +x → ./health-check.sh<br><b>Tech:</b> Linux, Bash, SRE</p>
-  <a class="btn" href="https://github.com/princevinayak18-droid/portfolio-/tree/main/projects/02-linux-health" target="_blank">View Health Check Script in GitHub ✓</a>
-  </div>
-  <div class="card">
+
+<div class="slide">
 <span class="status">✓ LIVE</span>
 <h3>Project 5: DevOps Blog + CI/CD Pipeline (GitHub Actions Concept)</h3>
-<p style="font-size:14px;color:#9ca3af">Learned how CI/CD automates checks. Built blog + daily health-check workflow.</p>
-<p style="background:#222;padding:8px;border-radius:6px;font-size:12px;"><b>What I did:</b> blog.html + .github/workflows/health-check.yml -> Auto daily run.</p>
+<p>Learned how CI/CD automates checks. Built blog + daily health-check workflow.</p>
+<div class="note"><b>What I did:</b> blog.html + .github/workflows/health-check.yml → Auto daily run.</div>
 <a class="btn" href="https://portfolio-seven-gilt-73.vercel.app/blog.html" target="_blank">View Blog ✓</a>
-  </div>
-  <div class="card">
+</div>
+
+<div class="slide">
 <span class="status">✓ LIVE</span>
 <h3>Project 6: Serverless Contact API - Lambda (Lambda Concept)</h3>
-<p style="font-size:14px;color:#9ca3af">Learned how AWS Lambda runs code without servers. Implemented with Vercel Serverless Function - same as Lambda + API Gateway + pay-per-request.</p>
-<p style="background:#222;padding:8px;border-radius:8px;font-size:13px"><b>What I did:</b> api/contact.js -> Vercel auto-detects as serverless -> POST /api/contact -> JSON response.<br><b>Tech:</b> Serverless, Node.js, API Gateway Concept.</p>
-<a class="btn" href="#contact">Test Live Lambda Contact Form Above ✓</a>
-  </div>
-<div class="card">
+<p>Learned how AWS Lambda runs code without servers. Implemented with Vercel Serverless Function - same as Lambda + API Gateway + pay-per-request.</p>
+<div class="note"><b>What I did:</b> api/contact.js → Vercel auto-detects as serverless → POST /api/contact → JSON response.<br><b>Tech:</b> Serverless, Node.js, API Gateway Concept.</div>
+<a class="btn" href="#contact">Test Live Lambda Contact Form Below ✓</a>
+</div>
+
+<div class="slide">
 <span class="status">✓ LIVE</span>
 <h3>Project 7: Task Manager API</h3>
 <p>Backend API - Register, Login, Tasks CRUD</p>
-<p>Tech: Node.js, Vercel Serverless</p>
-<a href="/api/tasks">Test API Live</a>
+<div class="note">Tech: Node.js, Vercel Serverless</div>
+<a class="btn" href="/api/tasks" target="_blank">Test API Live →</a>
 </div>
-  <div class="card">
+
+<div class="slide">
 <span class="status">✓ LIVE</span>
 <h3>Project 8: Expense Tracker</h3>
 <p>Full CRUD API + Dashboard with Total Calculation</p>
-<p>Tech: Node.js, Vercel Serverless</p>
-<a href="/expenses.html">View Expense Tracker →</a>
-  </div>
-  <div class="card">
-  <h2>Project 9: Split Bills - Splitwise Clone 💸 LIVE ✓</h2>
-  <p>Split expenses with friends. Create group, add expense, auto-calculate who owes whom. Built with Node.js Serverless API.</p>
-  <p>Try it: Create group "Amity Friends" -> Add ₹900 Dinner -> See auto split!</p>
-  <a href="/split.html" class="btn">Open Split Bills App →</a>
-  </div>
-  <div style="background:#1e293b;padding:20px;border-radius:12px;margin:12px 0">
-<h3>🔐 Project 10: Secure Cloud File Vault</h3>
+<div class="note">Tech: Node.js, Vercel Serverless</div>
+<a class="btn" href="/expenses.html">View Expense Tracker →</a>
+</div>
+
+<div class="slide">
+<span class="status">✓ LIVE</span>
+<h3>Project 9: Split Bills - Splitwise Clone 💸</h3>
+<p>Split expenses with friends. Create group, add expense, auto-calculate who owes whom. Built with Node.js Serverless API.</p>
+<div class="note">Try it: Create group "Amity Friends" → Add ₹900 Dinner → See auto split!</div>
+<a class="btn" href="/split.html">Open Split Bills App →</a>
+</div>
+
+<div class="slide">
+<span class="status">✓ LIVE</span>
+<h3>Project 10: Secure Cloud File Vault 🔐</h3>
 <p>Upload file → Get Secure Link → Expires in 10 mins. Like AWS S3 Presigned URL + IAM concept.</p>
-<p><b>Tech:</b> JavaScript, LocalStorage, Token Auth, Vercel</p>
-<a href="/vault.html" style="background:#38bdf8;color:#000;padding:10px 20px;border-radius:8px;text-decoration:none;font-weight:bold;display:inline-block">Open Vault →</a>
-  </div>
-  <div class="card">
+<div class="note"><b>Tech:</b> JavaScript, LocalStorage, Token Auth, Vercel</div>
+<a class="btn" href="/vault.html">Open Vault →</a>
+</div>
+
+<div class="slide">
 <span class="status">✓ LIVE</span>
 <h3>Project 11: Vault V2 - File Sharing Web App (Supabase)</h3>
 <p>Upload any file and get an instant shareable link. Copy link in one tap, delete files, works on mobile. Like my own mini Google Drive.</p>
-<p style="font-size:14px;color:#9ca3af">Tech: JavaScript, Supabase Storage, Vercel</p>
-<p><b>What I did:</b> Supabase Bucket -> Upload API -> Public URL -> Copy / Delete</p>
+<div class="note"><b>Tech:</b> JavaScript, Supabase Storage, Vercel<br><b>What I did:</b> Supabase Bucket → Upload API → Public URL → Copy / Delete</div>
 <a class="btn" href="https://vault-v2-theta.vercel.app" target="_blank">Try Live Vault ↗</a>
-  </div>
-<p style="text-align:center;color:#555;margin-top:30px;font-size:12px">Built with ❤️ by Chetanay | BCA Cloud Journey 2026</p>
 </div>
+
+</div>
+
+<div class="dots" id="dots"></div>
+<div class="counter" id="counter">1 / 11</div>
+</div>
+
+<!-- CONTACT FORM -->
+<section id="contact" class="contact-section">
+<h2 style="margin:0">📬 Contact Me (Live Lambda)</h2>
+<p style="color:#9ca3af;font-size:14px">Real Serverless Function - Same as AWS Lambda + API Gateway</p>
+<form id="contactForm" style="display:flex;flex-direction:column;gap:12px;margin-top:15px">
+<input type="text" id="name" placeholder="Your Name" required>
+<input type="email" id="email" placeholder="Your Email" required>
+<textarea id="message" placeholder="Your Message" required rows="4"></textarea>
+<button type="submit" class="send-btn">Send Message 🚀</button>
+<p id="formStatus" style="margin:0"></p>
+</form>
+</section>
+
+<p class="footer">Built with ❤️ by Chetanay | BCA Cloud Journey 2026</p>
+</div>
+
+<script>
+let current = 0;
+const slides = document.querySelectorAll('.slide');
+const dotsBox = document.getElementById('dots');
+const counter = document.getElementById('counter');
+
+slides.forEach((_,i)=>{
+  const d=document.createElement('span');
+  d.className='dot'+(i===0?' active':'');
+  d.onclick=()=>showSlide(i);
+  dotsBox.appendChild(d);
+});
+const dots=document.querySelectorAll('.dot');
+
+function showSlide(n){
+  current=(n+slides.length)%slides.length;
+  slides.forEach(s=>s.classList.remove('active'));
+  dots.forEach(d=>d.classList.remove('active'));
+  slides[current].classList.add('active');
+  dots[current].classList.add('active');
+  counter.textContent=(current+1)+' / '+slides.length;
+}
+function moveSlide(n){ showSlide(current+n); }
+setInterval(()=>{ showSlide(current+1); }, 6000);
+
+document.getElementById('contactForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const status = document.getElementById('formStatus');
+  status.textContent = 'Sending... ⏳';
+  try {
+    const res = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: document.getElementById('name').value, email: document.getElementById('email').value, message: document.getElementById('message').value })
+    });
+    const data = await res.json();
+    if(data.success) { status.textContent = '✅ ' + data.message; status.style.color = '#3fb950'; e.target.reset(); }
+    else { status.textContent = '❌ ' + data.error; status.style.color = '#f85149'; }
+  } catch(err) { status.textContent = '❌ Failed to send. Try email directly.'; status.style.color = '#f85149'; }
+});
+</script>
 </body>
 </html>
